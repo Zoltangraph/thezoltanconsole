@@ -1,0 +1,72 @@
+# Example file showing a circle moving on screen
+import pygame
+
+# pygame setup
+pygame.init()
+screen = pygame.display.set_mode((1280, 720))
+clock = pygame.time.Clock()
+running = True
+dt = 0
+gameState = "room1"
+
+
+player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
+player_pos.y = 450
+player_pos.x = 600
+
+
+while running:
+    # poll for events
+    # pygame.QUIT event means the user clicked X to close your window
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # fill the screen with a color to wipe away anything from last frame
+    screen.fill("purple")
+    if gameState == "room1":
+        myimage = pygame.image.load("consolebackground.png")
+    elif gameState == "room2":
+    
+    
+        myimage = pygame.transform.scale(myimage, (1280,720))
+    imagerect = myimage.get_rect()
+    screen.blit(myimage, imagerect)
+
+   
+    #rect(x,y, width,height)
+    door = pygame.Rect(37,200,437,400)
+    pygame.draw.rect(screen,"black",door)
+
+
+
+
+
+    myimage = pygame.image.load("consolekiko.png")
+    myimage = pygame.transform.scale(myimage, (200,200))
+    imagerect = myimage.get_rect()
+    screen.blit(myimage, (player_pos.x,player_pos.y))
+
+
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_w]:
+        player_pos.y -= 300 * dt
+    if keys[pygame.K_s]:
+        player_pos.y += 300 * dt
+    if keys[pygame.K_a]:
+        player_pos.x -= 300 * dt
+    if keys[pygame.K_d]:
+        player_pos.x += 300 * dt
+
+        if imagerect.colliderect(door):
+             gameState = "room2"
+
+    # flip() the display to put your work on screen
+    pygame.display.flip()
+
+    # limits FPS to 60
+    # dt is delta time in seconds since last frame, used for framerate-
+    # independent physics.
+    dt = clock.tick(60) / 1000
+
+pygame.quit()
