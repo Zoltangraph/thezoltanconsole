@@ -27,15 +27,15 @@ while running:
     if gameState == "room1":
         myimage = pygame.image.load("consolebackground.png")
     elif gameState == "room2":
+        myimage = pygame.image.load("consolebackground2.png")
     
-    
-        myimage = pygame.transform.scale(myimage, (1280,720))
+    myimage = pygame.transform.scale(myimage, (1280,720))
     imagerect = myimage.get_rect()
     screen.blit(myimage, imagerect)
 
    
     #rect(x,y, width,height)
-    door = pygame.Rect(37,200,437,400)
+    door = pygame.Rect(37,200,350,325)
     pygame.draw.rect(screen,"black",door)
 
 
@@ -45,6 +45,7 @@ while running:
     myimage = pygame.image.load("consolekiko.png")
     myimage = pygame.transform.scale(myimage, (200,200))
     imagerect = myimage.get_rect()
+    imagerect.topleft = (player_pos.x, player_pos.y)
     screen.blit(myimage, (player_pos.x,player_pos.y))
 
 
@@ -59,7 +60,8 @@ while running:
         player_pos.x += 300 * dt
 
     if imagerect.colliderect(door):
-            gameState = "room2"
+        print("touched")
+        gameState = "room2"
 
     # flip() the display to put your work on screen
     pygame.display.flip()
