@@ -58,8 +58,8 @@ while running:
     if keys[pygame.K_d]:
         player_pos.x += 300 * dt
 
-        if imagerect.colliderect(door):
-             gameState = "room2"
+    if imagerect.colliderect(door):
+            gameState = "room2"
 
     # flip() the display to put your work on screen
     pygame.display.flip()
