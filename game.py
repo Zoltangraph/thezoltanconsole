@@ -12,7 +12,7 @@ gameState = "room1"
 blackScreenTimer = 0
 
 # Load sound effect
-boing_sound = pygame.mixer.Sound("Cartoon Boing (Spring Sound) - Sound Effects for Editing.mp3")
+boing_sound = pygame.mixer.Sound("Audio/Cartoon Boing (Spring Sound) - Sound Effects for Editing.mp3")
 
 
 player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
@@ -39,17 +39,17 @@ while running:
     # fill the screen with a color to wipe away anything from last frame
     screen.fill("purple")
     if gameState == "room1":
-        myimage = pygame.image.load("consolebackground.png")
+        myimage = pygame.image.load("Images/consolebackground.png")
     elif gameState == "room2":
-        myimage = pygame.image.load("consolebackground2.png")
+        myimage = pygame.image.load("Images/consolebackground2.png")
     elif gameState == "room3":
-        myimage = pygame.image.load("higheffortplaceholderimage.png")
+        myimage = pygame.image.load("Images/higheffortplaceholderimage.png")
     
     myimage = pygame.transform.scale(myimage, (1280,720))
     imagerect = myimage.get_rect()
     screen.blit(myimage, imagerect)
 
-    myimage = pygame.image.load("consolekiko.png")
+    myimage = pygame.image.load("Images/consolekiko.png")
     myimage = pygame.transform.scale(myimage, (200,200))
     imagerect = myimage.get_rect()
     imagerect.topleft = (player_pos.x, player_pos.y)
