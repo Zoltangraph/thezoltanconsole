@@ -1,6 +1,5 @@
 # Example file showing a circle moving on screen
 import pygame
-import random
 
 # pygame setup
 pygame.init()
@@ -33,6 +32,8 @@ while running:
         myimage = pygame.image.load("consolebackground.png")
     elif gameState == "room2":
         myimage = pygame.image.load("consolebackground2.png")
+    elif gameState == "room3":
+        myimage = pygame.image.load("higheffortplaceholderimage.png")
     
     myimage = pygame.transform.scale(myimage, (1280,720))
     imagerect = myimage.get_rect()
@@ -43,11 +44,6 @@ while running:
     imagerect = myimage.get_rect()
     imagerect.topleft = (player_pos.x, player_pos.y)
     screen.blit(myimage, (player_pos.x,player_pos.y))
-    
-    greenguyImage = pygame.image.load("greenguy.png")
-    greenguyImage = pygame.transform.scale(greenguyImage, (100,100))
-    greenguyRect = greenguyImage.get_rect()
-    greenguyRect.topleft = (200, 500)
    
    
     if gameState == "room1":
@@ -55,13 +51,14 @@ while running:
             print("touched")
             player_pos.x = 750
             gameState = "room2"
-            
+
+
     elif gameState =="room2":
         if imagerect.colliderect(door):
             print("touched")
             player_pos.x = 750
             gameState = "room1"
-        
+
 
 
     keys = pygame.key.get_pressed()
