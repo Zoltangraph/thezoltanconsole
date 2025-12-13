@@ -25,10 +25,10 @@ while running:
     #rect(x,y, width,height)
     door1to2 = pygame.Rect(37,200,350,325)
     door2to1 = pygame.Rect(37,200,350,325)
-    door1to3 = pygame.Rect(900, 200,350,325)
+    door2to3 = pygame.Rect(1500, 200,350,325)
     pygame.draw.rect(screen,"black",door1to2)
     pygame.draw.rect(screen,"black",door2to1)
-    pygame.draw.rect(screen,"black",door1to3)
+    pygame.draw.rect(screen,"black",door2to3)
     
 
     # fill the screen with a color to wipe away anything from last frame
@@ -63,6 +63,10 @@ while running:
             print("touched")
             player_pos.x = 750
             gameState = "room1"
+        if imagerect.colliderect(door2to3):
+            print("touched")
+            player_pos.x = 100
+            gameState = "room3"
 
 
     keys = pygame.key.get_pressed()
