@@ -21,6 +21,10 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+            
+    #rect(x,y, width,height)
+    door = pygame.Rect(37,200,350,325)
+    pygame.draw.rect(screen,"black",door)
 
     # fill the screen with a color to wipe away anything from last frame
     screen.fill("purple")
@@ -34,9 +38,7 @@ while running:
     screen.blit(myimage, imagerect)
 
    
-    #rect(x,y, width,height)
-    door = pygame.Rect(37,200,350,325)
-    pygame.draw.rect(screen,"black",door)
+
 
 
 
