@@ -37,18 +37,26 @@ while running:
     imagerect = myimage.get_rect()
     screen.blit(myimage, imagerect)
 
-   
-
-
-
-
-
-
     myimage = pygame.image.load("consolekiko.png")
     myimage = pygame.transform.scale(myimage, (200,200))
     imagerect = myimage.get_rect()
     imagerect.topleft = (player_pos.x, player_pos.y)
     screen.blit(myimage, (player_pos.x,player_pos.y))
+   
+   
+    if gameState == "room1":
+        if imagerect.colliderect(door):
+            print("touched")
+            player_pos.x = 750
+            gameState = "room2"
+
+
+    elif gameState =="room2":
+        if imagerect.colliderect(door):
+            print("touched")
+            player_pos.x = 750
+            gameState = "room1"
+
 
 
     keys = pygame.key.get_pressed()
@@ -61,9 +69,7 @@ while running:
     if keys[pygame.K_d]:
         player_pos.x += 300 * dt
 
-    if imagerect.colliderect(door):
-        print("touched")
-        gameState = "room2"
+
 
     # flip() the display to put your work on screen
     pygame.display.flip()
