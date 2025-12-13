@@ -8,6 +8,7 @@ clock = pygame.time.Clock()
 running = True
 dt = 0
 gameState = "room1"
+blackScreenTimer = 0
 
 
 player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
@@ -67,6 +68,13 @@ while running:
             print("touched")
             player_pos.x = 100
             gameState = "room3"
+            
+    elif gameState == "room3":
+        if blackScreenTimer <= 120:
+            screen.fill("black")
+            blackScreenTimer += 1
+        else:
+            pass
 
 
     keys = pygame.key.get_pressed()
