@@ -21,7 +21,7 @@ background_room1 = pygame.transform.scale(background_room1, (1280, 720))
 background_room2 = pygame.image.load("Images/consolebackground2.png")
 background_room2 = pygame.transform.scale(background_room2, (1280, 720))
 
-background_room3 = pygame.image.load("Images/higheffortplaceholderimage.png")
+background_room3 = pygame.image.load("Images/OUTSIDE.png")
 background_room3 = pygame.transform.scale(background_room3, (1280, 720))
 
 player_image = pygame.image.load("Images/consolekiko.png")
@@ -82,6 +82,9 @@ while running:
             gameState = "room3"
 
     elif gameState == "room3":
+        player_image = pygame.image.load("Images/revivedkiko.png")
+        player_image = pygame.transform.scale(player_image, (200, 200))
+        
         if blackScreenTimer <= 120:
             screen.fill("black")
             blackScreenTimer += 1
