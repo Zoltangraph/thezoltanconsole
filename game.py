@@ -12,7 +12,7 @@ gameState = "room1"
 blackScreenTimer = 0
 
 # Load sound effect
-boing_sound = pygame.mixer.Sound("Audio/Cartoon Boing (Spring Sound) - Sound Effects for Editing.mp3")
+blackScreenSound = pygame.mixer.Sound("Audio/Cartoon Boing (Spring Sound) - Sound Effects for Editing.mp3")
 
 
 player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
@@ -70,7 +70,7 @@ while running:
             gameState = "room1"
         if imagerect.colliderect(door2to3):
             print("touched")
-            boing_sound.play()
+            blackScreenSound.play()
             player_pos.x = 100
             gameState = "room3"
             
