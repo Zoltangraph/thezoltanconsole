@@ -12,7 +12,7 @@ gameState = "room1"
 blackScreenTimer = 0
 
 # Load sound effect
-blackScreenSound = pygame.mixer.Sound("Audio/Cartoon Boing (Spring Sound) - Sound Effects for Editing.mp3")
+blackScreenSound = pygame.mixer.Sound("Audio/door.mp3")
 
 # Load images once before the game loop
 background_room1 = pygame.image.load("Images/consolebackground.png")
@@ -31,6 +31,7 @@ player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
 player_pos.y = 450
 player_pos.x = 600
 
+showingBlackScreen = False
 
 while running:
     # poll for events
@@ -86,11 +87,17 @@ while running:
         player_image = pygame.transform.scale(player_image, (200, 200))
         
         if blackScreenTimer <= 120:
-            screen.fill("black")
+            showingBlackScreen = True
             blackScreenTimer += 1
+        else:
+            showingBlackScreen = False
 
     # Draw player
     screen.blit(player_image, (player_pos.x, player_pos.y))
+    
+    # black screen
+    if showingBlackScreen:
+        screen.fill("black")
 
 
     keys = pygame.key.get_pressed()
