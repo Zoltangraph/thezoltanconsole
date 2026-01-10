@@ -10,9 +10,8 @@ running = True
 dt = 0
 gameState = "room1"
 blackScreenTimer = 0
-
 # Load sound effect
-blackScreenSound = pygame.mixer.Sound("Audio/door.mp3")
+blackScreenSound = pygame.mixer.Sound("Audio/door2.mp3")
 
 # Load images once before the game loop
 background_room1 = pygame.image.load("Images/consolebackground.png")
@@ -26,6 +25,11 @@ background_room3 = pygame.transform.scale(background_room3, (1280, 720))
 
 player_image = pygame.image.load("Images/consolekiko.png")
 player_image = pygame.transform.scale(player_image, (200, 200))
+
+
+
+cabin_image = pygame.image.load("Images/cabin.jpg")
+cabin_image = pygame.transform.scale(cabin_image, (1280,720))
 
 player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
 player_pos.y = 450
@@ -85,12 +89,19 @@ while running:
     elif gameState == "room3":
         player_image = pygame.image.load("Images/revivedkiko.png")
         player_image = pygame.transform.scale(player_image, (200, 200))
+
+        
         
         if blackScreenTimer <= 120:
             showingBlackScreen = True
             blackScreenTimer += 1
         else:
             showingBlackScreen = False
+
+
+        if player_pos.x > 1280:
+            screen.blit(cabin_image, (0,0))
+
 
     # Draw player
     screen.blit(player_image, (player_pos.x, player_pos.y))
